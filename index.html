@@ -120,7 +120,7 @@
   .front-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   width: 100%;
   padding: 18px 12px 8px;
@@ -225,6 +225,12 @@
 
 .svc .desc {
     color: #000000;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 </style>
 </head>
@@ -387,12 +393,11 @@
         <div class="t3">Válido hasta: <span data-f="valido"></span></div>
       </div>
     </div>
-    <div class="esc-bar">European Student Card · DEMO</div>
+    <div class="esc-bar">European Student Card</div>
     <div class="esc-row">
       <span class="qr" data-size="130" data-n="57"></span>
       <img class="esc-card" src="carnet-europeo.png" alt="European Student Card">
     </div>
-    <div class="demo-band">DEMO · NO OFICIAL · SIN VALIDEZ</div>
   </div>
 </section>
 
@@ -619,7 +624,9 @@
   document.querySelectorAll('.logo-sm').forEach(e => e.innerHTML = LOGO(26));
   document.querySelectorAll('.logo-lg').forEach(e => e.innerHTML = LOGO(60));
   document.querySelectorAll('.avatar-svg').forEach(e => e.innerHTML = PERSON(30, 30));
-  document.querySelectorAll('.photo-svg').forEach(e => e.innerHTML = PERSON(54, 86));
+  document.querySelectorAll('.photo').forEach(e => {
+  e.innerHTML = '<img src="carnet-europeo.png" alt="Carnet europeo">';
+  });
   document.querySelectorAll('.qr-icon').forEach(e => e.innerHTML = QR_ICON);
   document.querySelectorAll('.flip-ico').forEach(e => e.innerHTML = FLIP);
   document.querySelectorAll('.qr').forEach(e => e.innerHTML = fakeQR(+e.dataset.size, +e.dataset.n, e.dataset.dark ? +e.dataset.dark : 0.5));
