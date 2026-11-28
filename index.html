@@ -412,9 +412,6 @@
     </div>
   </div>
 </section>
-
-<div class="toast" id="toast">No disponible en esta demo</div>
-
 <script>
   // ---------- Datos de ejemplo (ficticios) ----------
   const DATA = {
@@ -709,7 +706,6 @@
   }
   tick(); setInterval(tick, 1000);
 
-  // ---------- Elementos sin función en la demo ----------
   const toast = document.getElementById('toast'); let tt;
   document.querySelectorAll('[data-na]').forEach(el => el.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
