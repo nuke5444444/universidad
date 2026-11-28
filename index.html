@@ -666,31 +666,30 @@ g += `<g class="bg-tile" data-x="${c}" data-y="${r}"
     let animationFrame = null;
 
     const paint = () => {
-        const active = card.querySelectorAll('.dots');
+    const active = card.querySelectorAll('.dots');
 
-        active.forEach(el => {
-            el.style.filter =
-                `hue-rotate(${base + smoothX * 2.2 + smoothY * 1.5}deg) saturate(1.8)`;
-        });
+    active.forEach(el => {
+        el.style.filter =
+            `hue-rotate(${base + smoothX * 8 + smoothY * 6}deg) saturate(4) brightness(2)`;
+    });
 
-        // Cada logo tiene su propia oscilación de opacidad
-        card.querySelectorAll('.bg-tile').forEach(tile => {
-            const x = Number(tile.dataset.x);
-            const y = Number(tile.dataset.y);
+    // Cada logo tiene su propia oscilación de opacidad
+    card.querySelectorAll('.bg-tile').forEach(tile => {
+        const x = Number(tile.dataset.x);
+        const y = Number(tile.dataset.y);
 
-            // La inclinación desplaza la onda horizontal y verticalmente
-            const phase =
-                (x * 0.95) +
-                (y * 0.48) +
-                (smoothX * 0.065) +
-                (smoothY * 0.065);
+        const phase =
+            (x * 0.95) +
+            (y * 0.48) +
+            (smoothX * 0.20) +
+            (smoothY * 0.20);
 
-            // Oscilación entre 0 (transparente) y 1 (opacidad original)
-            const opacity = (Math.sin(phase) + 1) / 2;
+        // Opacidad entre 0 y su valor original
+        const opacity = (Math.sin(phase) + 1) / 2;
 
-            tile.style.opacity = opacity.toFixed(3);
-        });
-    };
+        tile.style.opacity = opacity.toFixed(3);
+    });
+};
 
     // Actualización continua y suavizada
     function animate() {
@@ -773,7 +772,7 @@ g += `<g class="bg-tile" data-x="${c}" data-y="${r}"
     const move = (x, y) => {
         if (last) {
             base = (base +
-                Math.hypot(x - last[0], y - last[1]) * 0.9
+                Math.hypot(x - last[0], y - last[1]) * 3
             ) % 360;
         }
 
