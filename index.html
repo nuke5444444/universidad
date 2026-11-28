@@ -614,46 +614,55 @@ g += `<g class="bg-tile" data-x="${c}" data-y="${r}"
 </g>`;      }
       // Recorte: el fondo se ve de arriba hasta el borde inferior de «Estudiante» y, por debajo,
       // solo dentro de la silueta de la torre y la palmera; fuera de sus contornos queda blanco.
+     
       let mask = '';
-if (bld) {
-  const br = bld.getBoundingClientRect();
-  const er = el.getBoundingClientRect();
 
-  const bx = br.left - er.left;
-  const by = br.top - er.top;
+      if (bld) {
+        const br = bld.getBoundingClientRect();
+        const er = el.getBoundingClientRect();
 
-  mask = `
-    <mask id="towerMask">
-      <rect width="${W}" height="${H}" fill="black"/>
-      <image
-        href="${bld.src}"
-        x="${bx}"
-        y="${by}"
-        width="${br.width}"
-        height="${br.height}"
-        preserveAspectRatio="none"
-        style="filter: brightness(0) invert(1)"
-      />
-    </mask>`;
-}
+        const bx = br.left - er.left;
+        const by = br.top - er.top;
 
-const clip = `
-  <clipPath id="bgclip">
-    <rect x="0" y="0" width="${W}" height="${Math.max(0, cutY)}"/>
-  </clipPath>
-`;
+        mask = `
+          <mask id="bgMask"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0" y="0" width="${W}" height="${H}"
+                style="mask-type:alpha">
 
-el.innerHTML = `
-  <svg width="${W}" height="${H}" style="display:block">
-    <defs>
-      ${clip}
-      ${mask}
-    </defs>
-    <g clip-path="url(#bgclip)" mask="url(#towerMask)">
-      ${g}
-    </g>
-  </svg>
-`;
+            <!-- Mosaico de la zona superior -->
+            <rect
+              x="0"
+              y="0"
+              width="${W}"
+              height="${Math.max(0, cutY)}"
+              fill="white"
+            />
+
+            <!-- Mosaico siguiendo la transparencia real de la catedral -->
+            <image
+              href="${bld.src}"
+              x="${bx}"
+              y="${by}"
+              width="${br.width}"
+              height="${br.height}"
+              preserveAspectRatio="none"
+            />
+          </mask>`;
+      }
+
+      el.innerHTML = `
+        <svg width="${W}" height="${H}" style="display:block">
+          <defs>
+            ${mask}
+          </defs>
+          <g mask="url(#bgMask)">
+            ${g}
+          </g>
+        </svg>
+      `;
+
     });
   }
   // La torre mide 100 px menos de alto que de ancho; el viewBox se ensancha para que el dibujo
