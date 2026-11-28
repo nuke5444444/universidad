@@ -80,6 +80,11 @@
 
   /* ---------- Carnet ---------- */
   #carnet { background: #fff; position: relative; overflow: hidden; }
+  #carnet .card-bar {
+  min-height: 60px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  }
   .card-bar { height: 48px; display: flex; align-items: center; padding: 0 8px; background: #fff;
     border-bottom: 3px solid #111; position: relative; z-index: 3; }
   .card-bar.hidden { margin-top: -51px; }
@@ -250,12 +255,14 @@
     color: #fff; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .5px; padding: 6px 4px; }
 
   /* Cabecera y separador */
-.back-face .rhead {
-  display: flex;
-  gap: 12px;
-  padding: 10px 12px 14px;
-  align-items: center;
-  border-bottom: 1px solid #111;
+.back-face .rhead .av {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e6ece8;
+  flex-shrink: 0;
 }
 
 .back-face .rhead .av {
@@ -293,9 +300,9 @@
 .esc-bar {
   background: #233a5e;
   color: #fff;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-  padding: 7px 10px;
+  padding: 6px 10px;
 }
 
 /* QR */
