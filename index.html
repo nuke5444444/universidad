@@ -135,52 +135,51 @@
 }
 
 .front-head .logo-lg {
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
-.front-head .logo-lg svg,
-.front-head .logo-lg img {
-  width: clamp(52px, 16vw, 72px);
-  height: clamp(52px, 16vw, 72px);
+.front-head .logo-lg img,
+.front-head .logo-lg svg {
+  width: clamp(60px, 18vw, 78px);
+  height: clamp(60px, 18vw, 78px);
   display: block;
   object-fit: contain;
 }
 
 .front-head .sub {
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.15;
   color: var(--muted);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
+.front-head .sub b {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .front-head .sep {
-  width: 2px !important;
-  height: 34px;
+  width: 2px;
+  height: 38px;
   flex: 0 0 2px;
   background: #aebdbb;
 }
-    
+
 .front-head .web {
-  font-size: 30px !important;
+  font-size: 34px;
   font-weight: 800;
   color: var(--primary-dark);
   letter-spacing: -.8px;
   display: inline-block;
-  transform: scaleY(1.2);
+  transform: scaleY(1.15);
   white-space: nowrap;
 }
 
 .front-head .web span,
 .brand .web span {
-  color: #16b6c8 !important;
+  color: #16b6c8;
 }
-  .front-head .sub { font-size: 11.4px; line-height: 1.15; color: var(--muted); text-transform: uppercase; }
-  .front-head .sub b { color: var(--primary); font-weight: 600; }
-  .front-head .sep { width: 1px; height: 26px; background: #b9c2bd; }
-  .front-head .web { font-size: 28px; font-weight: 800; color: var(--primary-dark); letter-spacing: -.8px;
-    display: inline-block; transform: scaleY(1.2); }
-  .front-head .web span { color: var(--accent); }
   .course { text-align: center; font-size: clamp(20.4px, 5.5vw, 31px); color: var(--primary-dark); font-weight: 700; margin: -2px 0 22px; }
   /* Todo el bloque escala con el ancho de pantalla (con tope en tablets) */
   .front-body { --pad: min(6vw, 36px); max-width: 600px; margin: 0 auto; }
@@ -240,12 +239,6 @@
 
 .svc .desc {
     color: #000000;
-}
-.photo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
 }
 </style>
 </head>
@@ -637,11 +630,8 @@
   window.addEventListener('resize', () => { sizeTower(); drawBg(); });
 
   document.querySelectorAll('.logo-sm').forEach(e => e.innerHTML = LOGO(26));
-  document.querySelectorAll('.logo-lg').forEach(e => e.innerHTML = LOGO(48));
+  document.querySelectorAll('.logo-lg').forEach(e => e.innerHTML = LOGO(64));
   document.querySelectorAll('.photo-svg').forEach(e => e.innerHTML = PERSON(54, 86));
-  document.querySelectorAll('.photo').forEach(e => {
-  e.innerHTML = '<img src="carnet-europeo.png" alt="Carnet europeo">';
-  });
   document.querySelectorAll('.qr-icon').forEach(e => e.innerHTML = QR_ICON);
   document.querySelectorAll('.flip-ico').forEach(e => e.innerHTML = FLIP);
   document.querySelectorAll('.qr').forEach(e => e.innerHTML = fakeQR(+e.dataset.size, +e.dataset.n, e.dataset.dark ? +e.dataset.dark : 0.5));
