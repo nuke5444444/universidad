@@ -542,7 +542,7 @@
   const TILE = (hue) => `
   <g transform="translate(0 5) scale(.7)">
     <image
-      href="logo.png"
+      href="logo2.png"
       x="0"
       y="3"
       width="36"
@@ -685,7 +685,7 @@ g += `<g class="bg-tile" data-x="${c}" data-y="${r}"
             (smoothY * 0.20);
 
         // Opacidad entre 0 y su valor original
-        const opacity = (Math.sin(phase) + 1) / 2;
+        const opacity = Math.pow((Math.sin(phase) + 1) / 2, 0.35);
 
         tile.style.opacity = opacity.toFixed(3);
     });
