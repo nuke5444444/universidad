@@ -1,7 +1,15 @@
 // Guarda la app en el móvil para que abra sin conexión.
 // Al publicar una versión nueva, cambia el número de VERSION para que se actualice.
-const VERSION = 'uejemplo-v1';
-const FILES = ['./', 'index.html', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'uma-v2';
+const FILES = [
+  './',
+  'index.html',
+  'manifest.json',
+  'logo.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
