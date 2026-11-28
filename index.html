@@ -249,13 +249,58 @@
   .demo-band { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: rgba(201,162,39,.92);
     color: #fff; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .5px; padding: 6px 4px; }
 
-  .back-face .rhead { display: flex; gap: 12px; padding: 10px 12px; align-items: center; }
-  .back-face .rhead .av { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: #e6ece8; }
-  .back-face .rhead .t1 { font-size: 14px; color: var(--text); }
-  .back-face .rhead .t2 { font-size: 12.5px; color: var(--text); }
-  .back-face .rhead .t3 { font-size: 10px; color: var(--muted); font-family: monospace; }
-  .esc-bar { background: #233a5e; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 10px; }
-  .esc-row { display: flex; gap: 12px; padding: 16px 12px; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
+  .back-face .rhead {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px 12px;
+  align-items: center;
+  border-bottom: 2px solid #111;
+}
+
+.back-face .rhead .av {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e6ece8;
+}
+
+/* Curso */
+.back-face .rhead .t1 {
+  font-size: 15.4px;
+  color: #131D5E;
+  font-weight: 600;
+}
+
+/* Nombre */
+.back-face .rhead .t2 {
+  font-size: 13.75px;
+  color: #000;
+}
+
+/* Número y validez */
+.back-face .rhead .t3 {
+  font-size: 11px;
+  color: #888;
+  font-family: monospace;
+}
+
+.esc-bar {
+  background: #233a5e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+
+.esc-row {
+  display: flex;
+  gap: 12px;
+  padding: 16px 12px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: none;
+}
   .esc-card {
   width: 143px;
   height: 107px;
