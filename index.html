@@ -117,13 +117,13 @@
     object-fit: contain;
     object-position: center bottom;
 }
-  .front-head {
+.front-head {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 5px;
+  padding: 18px 10px 4px;
   width: 100%;
-  padding: 18px 12px 8px;
 }
 
 .front-head .logo-lg {
@@ -139,29 +139,21 @@
 }
 
 .front-head .sub {
-  flex: 1;
-  min-width: 0;
-  font-size: clamp(10px, 2.8vw, 15px);
-  line-height: 1.2;
-  color: var(--muted);
-  text-transform: uppercase;
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .front-head .sep {
-  width: 1px;
-  height: 36px;
-  flex-shrink: 0;
-  background: #b9c2bd;
+  flex: 0 0 1px;
+  margin: 0 2px;
 }
 
 .front-head .web {
-  flex-shrink: 0;
-  font-size: clamp(23px, 7vw, 36px);
-  font-weight: 800;
-  color: var(--primary-dark);
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
   letter-spacing: -.8px;
-  display: inline-block;
-  transform: scaleY(1.2);
 }
 
 .front-head .web span {
@@ -183,8 +175,15 @@
   .qr-col .qr { width: 70%; max-width: 91px; display: block; }
   .qr-col .qr svg { width: 100%; height: auto; display: block; }
   .front-main > div:last-child { padding-left: min(1vw, 6px); }
-  .esc-mini { margin-top: 8px; width: clamp(42px, 12.5vw, 72px); aspect-ratio: 34 / 24; border-radius: 5px; background: linear-gradient(135deg,#2a2a8a,#4b2a9a);
-    display: grid; place-items: center; color: #ffd84a; font-size: clamp(7.5px, 2.1vw, 12.5px); }
+  .esc-mini {
+  margin-top: 8px;
+  width: clamp(42px, 12.5vw, 72px);
+  aspect-ratio: 143 / 107;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 5px;
+}
   .clock { font-size: clamp(13.2px, 3.7vw, 20.4px); color: var(--text); line-height: 1.25; }
   .clock .sec { font-weight: 700; }
   .clock .valid { margin-top: 10px; }
@@ -362,7 +361,7 @@
         <div class="photo"><span class="photo-svg"></span></div>
         <div class="qr-col">
           <span class="qr" data-size="64" data-n="23" data-dark="0.44"></span>
-          <div class="esc-mini">ESC</div>
+          <img class="esc-mini" src="carnet-europeo.png" alt="European Student Card">
         </div>
         <div>
           <div class="clock">
