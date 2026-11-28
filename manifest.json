@@ -1,7 +1,7 @@
 {
   "name": "UMA",
   "short_name": "UMA",
-  "description": "Recreación personal no oficial. Universidad ficticia y datos inventados.",
+  "description": "Aplicación de la Universidad de Málaga",
   "id": "./",
   "start_url": "./",
   "scope": "./",
