@@ -606,8 +606,11 @@
         // Constante a lo largo de la dirección (cos70°, -sin70°): franjas inclinadas 70° hacia la derecha
         const v = (x + tw / 2) * Math.sin(ANG) + (y + th / 2) * Math.cos(ANG);
         const hue = Math.round(v * 0.9) % 360;
-        g += `<g color="hsl(${hue},75%,45%)" transform="translate(${(x + (tw - 76 * s) / 2).toFixed(1)} ${(y + (th - 40 * s) / 2).toFixed(1)}) scale(${s.toFixed(3)})">${TILE(hue)}</g>`;
-      }
+g += `<g class="bg-tile" data-x="${c}" data-y="${r}"
+  color="hsl(${hue},75%,45%)"
+  transform="translate(${(x + (tw - 76 * s) / 2).toFixed(1)} ${(y + (th - 40 * s) / 2).toFixed(1)}) scale(${s.toFixed(3)})">
+  ${TILE(hue)}
+</g>`;      }
       // Recorte: el fondo se ve de arriba hasta el borde inferior de «Estudiante» y, por debajo,
       // solo dentro de la silueta de la torre y la palmera; fuera de sus contornos queda blanco.
       let sil = '';
@@ -644,19 +647,171 @@
   document.getElementById('img-docencia').innerHTML = IMG_DOC;
   document.getElementById('building').innerHTML = '<img src="catedral.png" alt="Catedral">';
   // Al deslizar el dedo, el tono del fondo gira según la posición
-  (() => {
+  // ---------- Movimiento táctil + giroscopio + opacidad ----------
+(() => {
     const card = document.getElementById('carnet');
-    let base = 0, last = null;
-    const paint = h => card.querySelectorAll('.dots').forEach(e => e.style.filter = `hue-rotate(${h}deg) saturate(1.8)`);
-    const move = (x, y) => {
-      if (last) base = (base + Math.hypot(x - last[0], y - last[1]) * 0.9) % 360;
-      last = [x, y]; paint(base);
+
+    let base = 0;
+    let last = null;
+
+    // Inclinación del dispositivo
+    let tiltX = 0;
+    let tiltY = 0;
+
+    // Valores suavizados para evitar movimientos bruscos
+    let smoothX = 0;
+    let smoothY = 0;
+
+    let motionEnabled = false;
+    let animationFrame = null;
+
+    const paint = () => {
+        const active = card.querySelectorAll('.dots');
+
+        active.forEach(el => {
+            el.style.filter =
+                `hue-rotate(${base + smoothX * 2.2 + smoothY * 1.5}deg) saturate(1.8)`;
+        });
+
+        // Cada logo tiene su propia oscilación de opacidad
+        card.querySelectorAll('.bg-tile').forEach(tile => {
+            const x = Number(tile.dataset.x);
+            const y = Number(tile.dataset.y);
+
+            // La inclinación desplaza la onda horizontal y verticalmente
+            const phase =
+                (x * 0.95) +
+                (y * 0.48) +
+                (smoothX * 0.065) +
+                (smoothY * 0.065);
+
+            // Oscilación entre 0 (transparente) y 1 (opacidad original)
+            const opacity = (Math.sin(phase) + 1) / 2;
+
+            tile.style.opacity = opacity.toFixed(3);
+        });
     };
-    card.addEventListener('touchstart', e => { last = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-    card.addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-    card.addEventListener('touchend', () => { last = null; });
-    card.addEventListener('mousemove', e => { if (e.buttons) move(e.clientX, e.clientY); else last = null; });
-  })();
+
+    // Actualización continua y suavizada
+    function animate() {
+        smoothX += (tiltX - smoothX) * 0.09;
+        smoothY += (tiltY - smoothY) * 0.09;
+
+        paint();
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+        if (animationFrame !== null) return;
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+    }
+
+    // Sensores de orientación del móvil
+    function handleOrientation(event) {
+        if (event.gamma === null || event.beta === null) return;
+
+        // Gamma: inclinación izquierda/derecha
+        // Beta: inclinación adelante/atrás
+        tiltX = Math.max(-40, Math.min(40, event.gamma));
+        tiltY = Math.max(-40, Math.min(40, event.beta - 45));
+    }
+
+    async function enableMotion() {
+        if (motionEnabled) return;
+
+        try {
+            // iOS necesita autorización explícita del usuario
+            if (
+                typeof DeviceOrientationEvent !== 'undefined' &&
+                typeof DeviceOrientationEvent.requestPermission === 'function'
+            ) {
+                const permission =
+                    await DeviceOrientationEvent.requestPermission();
+
+                if (permission !== 'granted') return;
+            }
+
+            if (typeof DeviceOrientationEvent !== 'undefined') {
+                window.addEventListener(
+                    'deviceorientation',
+                    handleOrientation
+                );
+
+                motionEnabled = true;
+            }
+
+            startAnimation();
+
+        } catch (error) {
+            console.log('No se pudieron activar los sensores:', error);
+        }
+    }
+
+    function disableMotion() {
+        window.removeEventListener(
+            'deviceorientation',
+            handleOrientation
+        );
+
+        motionEnabled = false;
+        tiltX = 0;
+        tiltY = 0;
+
+        // Se deja que la inclinación vuelva suavemente a cero
+        startAnimation();
+    }
+
+    // Movimiento con el dedo
+    const move = (x, y) => {
+        if (last) {
+            base = (base +
+                Math.hypot(x - last[0], y - last[1]) * 0.9
+            ) % 360;
+        }
+
+        last = [x, y];
+    };
+
+    card.addEventListener('touchstart', e => {
+        last = [
+            e.touches[0].clientX,
+            e.touches[0].clientY
+        ];
+    }, { passive: true });
+
+    card.addEventListener('touchmove', e => {
+        move(
+            e.touches[0].clientX,
+            e.touches[0].clientY
+        );
+    }, { passive: true });
+
+    card.addEventListener('touchend', () => {
+        last = null;
+    });
+
+    card.addEventListener('mousemove', e => {
+        if (e.buttons) {
+            move(e.clientX, e.clientY);
+        } else {
+            last = null;
+        }
+    });
+
+    // Activar los sensores al entrar en el carnet
+    window.enableCardMotion = enableMotion;
+    window.disableCardMotion = disableMotion;
+
+    startAnimation();
+})();
 
   // ---------- Navegación ----------
   const stack = ['home'];
@@ -664,6 +819,9 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
     window.scrollTo(0, 0);
     lockScroll();
+    if (id !== 'carnet' && window.disableCardMotion) {
+    window.disableCardMotion();
+    }
   }
   // Bloquea el desplazamiento mientras se ve el carnet con la barra superior oculta
   function lockScroll() {
@@ -682,8 +840,17 @@
   let showingBack = false;
   const bar = document.getElementById('cardBar');
   function openCard() {
-    showingBack = false; renderFace(); bar.classList.add('hidden'); go('carnet'); sizeTower(); drawBg();
-  }
+    showingBack = false;
+    renderFace();
+    bar.classList.add('hidden');
+    go('carnet');
+    sizeTower();
+    drawBg();
+
+    if (window.enableCardMotion) {
+        window.enableCardMotion();
+    }
+}
   function renderFace() {
     document.getElementById('front').style.display = showingBack ? 'none' : 'flex';
     document.getElementById('back').style.display = showingBack ? 'block' : 'none';
