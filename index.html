@@ -140,14 +140,14 @@
 
 .front-head .logo-lg img,
 .front-head .logo-lg svg {
-  width: clamp(60px, 18vw, 78px);
-  height: clamp(60px, 18vw, 78px);
+  width: clamp(76px, 22vw, 96px);
+  height: clamp(76px, 22vw, 96px);
   display: block;
   object-fit: contain;
 }
 
 .front-head .sub {
-  font-size: 12.5px;
+  font-size: 15px;
   line-height: 1.15;
   color: var(--muted);
   text-transform: uppercase;
@@ -167,7 +167,7 @@
 }
 
 .front-head .web {
-  font-size: 34px;
+  font-size: 42px;
   font-weight: 800;
   color: var(--primary-dark);
   letter-spacing: -.8px;
@@ -630,7 +630,7 @@
   window.addEventListener('resize', () => { sizeTower(); drawBg(); });
 
   document.querySelectorAll('.logo-sm').forEach(e => e.innerHTML = LOGO(26));
-  document.querySelectorAll('.logo-lg').forEach(e => e.innerHTML = LOGO(64));
+  document.querySelectorAll('.logo-lg').forEach(e => e.innerHTML = LOGO(80));
   document.querySelectorAll('.photo-svg').forEach(e => e.innerHTML = PERSON(54, 86));
   document.querySelectorAll('.qr-icon').forEach(e => e.innerHTML = QR_ICON);
   document.querySelectorAll('.flip-ico').forEach(e => e.innerHTML = FLIP);
