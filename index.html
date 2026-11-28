@@ -102,18 +102,18 @@
   html.no-scroll, html.no-scroll body { overflow: hidden; height: 100%; overscroll-behavior: none; }
   /* Fondo: mosaico del logo; el color se desplaza al deslizar el dedo (filtro hue-rotate desde JS) */
   /* 5 columnas × 20 filas: cada celda mide 20% del ancho y 5% del alto */
-  .dots { position: absolute; inset: 0; z-index: 0; opacity: .14; pointer-events: none; overflow: hidden; }
+  .dots { position: absolute; inset: 0; z-index: 1; opacity: .14; pointer-events: none; overflow: hidden; }
   .dots svg { filter: blur(0.55px); }   /* difuminado: el texto de los logos no se lee del todo */
   /* El frontal es una columna: contenido arriba y la torre empujada al fondo, siempre por debajo
      del botón «Estudiante» (nunca se superponen) */
   #front { flex-direction: column; }
-  #front > .front-content { order: 1; position: relative; z-index: 2; }
+  #front > .front-content { order: 1; position: relative; z-index: 3; }
 .building {
     position: relative;
     order: 2;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
-    opacity: .9;
+    opacity: .95;
     width: 100%;
     max-width: none;
     margin: auto 0 0;
