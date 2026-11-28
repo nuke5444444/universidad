@@ -120,11 +120,12 @@
     padding-top: 6px;
 }
  .building img {
-    display: block;
-    width: 100%;
-    height: auto !important;
-    object-fit: contain;
-    object-position: center bottom;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: brightness(.82) saturate(1.1);
 }
 .front-head {
   display: flex;
@@ -542,13 +543,13 @@
   // 4,5 columnas visibles (la de la derecha queda cortada por la mitad) × 20 filas.
   // Cada logo tiene su propio color; las franjas de igual color van en diagonal a ~70° hacia la derecha.
   const TILE = (hue) => `
-  <g transform="translate(4 11) scale(.45)">
+  <g transform="translate(0 5) scale(.7)">
     <image
       href="logo.png"
       x="0"
       y="3"
-      width="32"
-      height="32"
+      width="36"
+      height="36"
       preserveAspectRatio="xMidYMid meet"
       style="filter: hue-rotate(${hue - 210}deg) saturate(1.2);"
     />
@@ -556,8 +557,8 @@
 
   <g font-family="sans-serif" font-size="7.5"
      font-weight="700" fill="currentColor">
-    <text x="28" y="19">UNIVERSIDAD</text>
-    <text x="28" y="28">DE MÁLAGA</text>
+    <text x="26" y="19">UNIVERSIDAD</text>
+    <text x="26" y="28">DE MÁLAGA</text>
   </g>
 `;
   // Silueta rellena de la torre (mismas coordenadas 0–300 que el dibujo) para recortar el fondo
