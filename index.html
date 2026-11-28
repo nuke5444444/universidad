@@ -149,21 +149,23 @@
 .front-head .sub {
   font-size: 15px;
   line-height: 1.15;
-  color: #777777;
+  color: #a6a6a6;
   font-weight: 600;
   text-transform: uppercase;
   white-space: nowrap;
+  transform: scaleY(1.25);
+  transform-origin: center;
 }
 
 .front-head .sub b {
-  color: #777777;
+  color: #a6a6a6;
   font-weight: 700;
 }
 
 .front-head .sep {
-  width: 2px;
-  height: 38px;
-  flex: 0 0 2px;
+  width: 3px;
+  height: 27px;
+  flex: 0 0 3px;
   background: #aebdbb;
 }
 
@@ -539,7 +541,7 @@
   // ---------- Fondo del carnet: mosaico del logo + nombre ----------
   // 4,5 columnas visibles (la de la derecha queda cortada por la mitad) × 20 filas.
   // Cada logo tiene su propio color; las franjas de igual color van en diagonal a ~70° hacia la derecha.
-  const TILE = `
+  const TILE = (hue) => `
   <g transform="translate(4 11) scale(.45)">
     <image
       href="logo.png"
@@ -548,13 +550,14 @@
       width="32"
       height="32"
       preserveAspectRatio="xMidYMid meet"
+      style="filter: hue-rotate(${hue - 210}deg) saturate(1.2);"
     />
   </g>
 
   <g font-family="sans-serif" font-size="7.5"
      font-weight="700" fill="currentColor">
-    <text x="35" y="19">UNIVERSIDAD</text>
-    <text x="35" y="28">DE MÁLAGA</text>
+    <text x="28" y="19">UNIVERSIDAD</text>
+    <text x="28" y="28">DE MÁLAGA</text>
   </g>
 `;
   // Silueta rellena de la torre (mismas coordenadas 0–300 que el dibujo) para recortar el fondo
@@ -605,7 +608,7 @@
         // Constante a lo largo de la dirección (cos70°, -sin70°): franjas inclinadas 70° hacia la derecha
         const v = (x + tw / 2) * Math.sin(ANG) + (y + th / 2) * Math.cos(ANG);
         const hue = Math.round(v * 0.9) % 360;
-        g += `<g color="hsl(${hue},75%,45%)" transform="translate(${(x + (tw - 76 * s) / 2).toFixed(1)} ${(y + (th - 40 * s) / 2).toFixed(1)}) scale(${s.toFixed(3)})">${TILE}</g>`;
+        g += `<g color="hsl(${hue},75%,45%)" transform="translate(${(x + (tw - 76 * s) / 2).toFixed(1)} ${(y + (th - 40 * s) / 2).toFixed(1)}) scale(${s.toFixed(3)})">${TILE(hue)}</g>`;
       }
       // Recorte: el fondo se ve de arriba hasta el borde inferior de «Estudiante» y, por debajo,
       // solo dentro de la silueta de la torre y la palmera; fuera de sus contornos queda blanco.
