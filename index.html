@@ -126,6 +126,7 @@
   object-fit: contain;
   object-position: center bottom;
   filter: brightness(.82) saturate(1.1);
+  opacity: .8;
 }
 .front-head {
   display: flex;
@@ -540,7 +541,7 @@
   // 4,5 columnas visibles (la de la derecha queda cortada por la mitad) × 20 filas.
   // Cada logo tiene su propio color; las franjas de igual color van en diagonal a ~70° hacia la derecha.
   const TILE = (hue) => `
-  <g transform="translate(0 5) scale(.7)">
+  <g transform="translate(0 5) scale(.84)">
     <image
       href="logo2.png"
       x="0"
